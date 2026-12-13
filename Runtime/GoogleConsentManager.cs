@@ -8,6 +8,15 @@ public class GoogleConsentManager : MonoSingleton<GoogleConsentManager>
     private bool consentState;
     private Action onCanRequestAds;
 
+    public static bool PersonalizedAdsAllowed { get; private set; } = true;
+    public static event Action<bool> PersonalizedAdsAllowedChanged;
+
+    public static void SetPersonalizedAdsAllowed(bool allowed)
+    {
+        PersonalizedAdsAllowed = allowed;
+        PersonalizedAdsAllowedChanged?.Invoke(allowed);
+    }
+
     public void InitializeConsent(Action onCanRequestAds)
     {
         this.onCanRequestAds = onCanRequestAds;
@@ -78,6 +87,15 @@ using UnityEngine;
 
 public class GoogleConsentManager : MonoSingleton<GoogleConsentManager>
 {
+    public static bool PersonalizedAdsAllowed { get; private set; } = true;
+    public static event Action<bool> PersonalizedAdsAllowedChanged;
+
+    public static void SetPersonalizedAdsAllowed(bool allowed)
+    {
+        PersonalizedAdsAllowed = allowed;
+        PersonalizedAdsAllowedChanged?.Invoke(allowed);
+    }
+
     public void InitializeConsent(Action onCanRequestAds)
     {
         Debug.LogWarning("GoogleConsentManager - Google Mobile Ads is not installed, skipping consent.");
