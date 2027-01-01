@@ -1,4 +1,4 @@
-#if ONEUP_ADMOB
+#if ONEUP_ADMOB && (!UNITY_WEBGL || UNITY_EDITOR)
 using System;
 using UnityEngine;
 using GoogleMobileAds.Ump.Api;
@@ -98,7 +98,7 @@ public class GoogleConsentManager : MonoSingleton<GoogleConsentManager>
 
     public void InitializeConsent(Action onCanRequestAds)
     {
-        Debug.LogWarning("GoogleConsentManager - Google Mobile Ads is not installed, skipping consent.");
+        Debug.LogWarning("GoogleConsentManager - Google Mobile Ads is not available here, skipping consent.");
         onCanRequestAds?.Invoke();
     }
 
